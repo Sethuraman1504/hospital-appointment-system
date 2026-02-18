@@ -24,24 +24,39 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $latitude       = !empty($_POST['latitude']) ? (float)$_POST['latitude'] : null;
     $longitude      = !empty($_POST['longitude']) ? (float)$_POST['longitude'] : null;
 
-    // ✅ INSERT query (hospital_id removed)
+    // ✅ Correct INSERT query
     $stmt = $conn->prepare("
         INSERT INTO appointments 
-            (user_id, fullname, email, phone, doctor_id, service, specialization, appointment_date, appointment_time, wheelchair, latitude, longitude) 
+        (user_id, fullname, email, phone, doctor_id, service, specialization, appointment_date, appointment_time, wheelchair, latitude, longitude) 
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ");
 
-    // Bind params (12 total → i= int, s = string, d = double)
+    // Check SQL prepare
+    if (!$stmt) {
+        die("SQL Error: " . $conn->error);
+    }
+
+    // Bind params
     $stmt->bind_param(
-        "isssissssidd", 
-        $user_id, $fullname, $email, $phone, $doctor_id,
-        $service, $specialization, $date, $time, $wheelchair, $latitude, $longitude
+        "isssissssidd",
+        $user_id,
+        $fullname,
+        $email,
+        $phone,
+        $doctor_id,
+        $service,
+        $specialization,
+        $date,
+        $time,
+        $wheelchair,
+        $latitude,
+        $longitude
     );
 
     if ($stmt->execute()) {
         echo "<script>alert('Appointment booked successfully!'); window.location='appointments.php';</script>";
     } else {
-        echo "<script>alert('Failed to book appointment. Please try again.'); window.location='dashboard.php';</script>";
+        echo "<script>alert('Failed to book appointment: " . $stmt->error . "'); window.location='dashboard.php';</script>";
     }
 
     $stmt->close();
