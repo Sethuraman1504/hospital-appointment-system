@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Care Connect - Register</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+* { box-sizing: border-box; }
+body, html {
+    margin: 0;
+    height: 100%;
+    font-family: 'Inter', sans-serif;
+    background: url('https://images.unsplash.com/photo-1576765607924-e31979758bfa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #000;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top:0; left:0; right:0; bottom:0;
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(8px);
+    z-index: 0;
+}
+.container {
+    position: fixed;
+    z-index: 1;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    padding: 20px;
+}
+.icon {
+    width: 50px; height: 50px; margin: 0 auto 15px;
+    /* background: linear-gradient(135deg, #4caf50 0%, #2196f3 100%); */
+    border-radius: 8px;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.4);
+}
+.icon svg { width: 24px; height: 24px; stroke: white; stroke-width: 2; }
+h1 { margin: 0 0 6px; font-weight: 700; font-size: 26px; }
+p.subtitle { margin: 0 0 30px; font-weight: 500; font-size: 15px; color: #333333dd; }
+form {
+    background: #857575;
+    border-radius: 16px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    padding: 25px 30px 35px;
+    position: relative;
+    border: 8px solid #7dc69a;
+    max-width: 400px;
+    margin: 0 auto;
+}
+form::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 24px;
+    background: #c8d8d1;
+    border-radius: 12px 12px 6px 6px;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.7);
+}
+form::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 12px;
+    background: #a2bba3;
+    border-radius: 10px 10px 5px 5px;
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8);
+}
+.input-group { position: relative; margin-bottom: 18px; }
+input {
+    width: 100%; padding: 12px 15px;
+    font-size: 15px; border: 1.5px solid #d2dcdb;
+    border-radius: 8px; transition: 0.3s; font-weight: 500; color: #222;
+}
+input:focus {
+    outline: none; border-color: #4caf50;
+    box-shadow: 0 0 8px rgba(76, 175, 80, 0.4);
+}
+input::placeholder { color: #999; font-weight: 400; }
+button {
+    width: 100%; padding: 14px 0;
+    background: linear-gradient(90deg, #1e40af, #4caf50);
+    border: none; border-radius: 10px; color: white;
+    font-size: 18px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; margin-top: 10px;
+}
+button:hover {
+    background: linear-gradient(90deg, #4caf50, #1e40af);
+    box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3); transform: translateY(-2px);
+}
+.footer-text { margin-top: 15px; font-size: 14px; color: #222; }
+.footer-text a { color: #4caf50; font-weight: 600; text-decoration: none; transition: 0.3s; }
+.footer-text a:hover { text-decoration: underline; }
+@media (max-width: 480px) {
+    form { border-width: 6px; padding: 20px 20px 30px; }
+    button { font-size: 16px; padding: 12px 0; }
+    h1 { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="icon">
+    <img src="assets/logo off.png" alt="Sign Up Icon" style="width: 50px; height: 50px;" />
+  </div>
+  
+  <h1>Create Your Account</h1>
+  <p class="subtitle">Book Your Appointments with Ease</p>
+
+  <form action="register.php" method="POST" autocomplete="off" novalidate>
+    <div class="input-group">
+      <input type="text" name="username" placeholder="Username" required />
+    </div>
+    <div class="input-group">
+      <input type="email" name="email" placeholder="Email" required />
+    </div>
+    <div class="input-group">
+      <input type="password" name="password" placeholder="Password" required minlength="6" />
+    </div>
+    <button type="submit">Sign Up</button>
+  </form>
+
+  <p class="footer-text">Already have an account? <a href="login.html">Log In</a></p>
+</div>
+</body>
+</html>

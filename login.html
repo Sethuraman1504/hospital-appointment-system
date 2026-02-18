@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background: #0c1626;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    .logo { margin-bottom: 40px; text-align: center; }
+    .logo svg { width: 80px; height: 80px; margin-bottom: 10px; }
+    .logo-text { font-weight: 500; font-size: 1.2rem; letter-spacing: 2px; color: #bbb; }
+    form { width: 320px; display: flex; flex-direction: column; }
+    input {
+      height: 48px; margin-bottom: 16px; border-radius: 6px; border: none;
+      padding: 0 16px; font-size: 1rem; background: #fff; color: #333;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2); position: relative;
+    }
+    input::placeholder { color: #aaa; }
+    .input-wrapper { position: relative; }
+    .input-icon {
+      position: absolute; right: 16px; top: 50%;
+      transform: translateY(-50%); color: #999; pointer-events: none; font-size: 18px;
+    }
+    button {
+      height: 48px;
+      background: linear-gradient(90deg, #fa8c16, #fadb14);
+      border: none; border-radius: 6px; color: #fff; font-weight: 600;
+      font-size: 1.1rem; cursor: pointer; transition: background 0.3s ease;
+    }
+    button:hover { background: linear-gradient(90deg, #d47a0f, #d4bf0a); }
+    .links { display: flex; justify-content: space-between; margin-top: 20px; font-size: 0.85rem; letter-spacing: 1px; }
+    .links a { color: #bbb; text-decoration: underline; cursor: pointer; }
+    .links a:hover { color: #fff; }
+    .popup {
+      display: none;
+      position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+      background: #4caf50; color: #fff; padding: 15px 25px;
+      border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      font-weight: 500; z-index: 9999;
+      text-align: center;
+    }
+    .popup.error { background: #ff4d4d; }
+  </style>
+</head>
+<body>
+
+  <div class="logo">
+    <img src="assets/logo off.png" alt="Company Logo" style="width:80px; height:80px; margin-bottom:10px;" />
+    <div class="logo-text">COMPANY LOGO</div>
+  </div>
+  
+
+<form action="login.php" method="POST">
+  <input type="text" name="username" placeholder="Username" required />
+  
+  <div class="input-wrapper">
+    <input type="password" name="password" placeholder="Password" required />
+    <span class="input-icon">&#128100;</span>
+  </div>
+  
+  <button type="submit">Login</button>
+</form>
+
+<div class="links">
+  <!-- <a href="#">FORGOT PASSWORD?</a> -->
+  <a href="register.html">CREATE AN ACCOUNT</a>
+</div>
+
+<div class="popup" id="popupMsg"></div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const msg = params.get('msg');
+  const type = params.get('type'); // success or error
+
+  if(msg){
+    const popup = document.getElementById('popupMsg');
+    popup.textContent = msg;
+    if(type === 'error') popup.classList.add('error');
+    popup.style.display = 'block';
+
+    // Success: auto redirect after 2.5 seconds
+    if(type === 'success'){
+      setTimeout(() => { window.location.href = 'dashboard.php'; }, 2500);
+    } else {
+      // Error: hide after 3 seconds
+      setTimeout(() => { popup.style.display = 'none'; }, 3000);
+    }
+  }
+</script>
+
+</body>
+</html>
